@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>烁芳塑料材料配方设计与分析系统</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- 登录安全模块 -->
+    <div id="login-module" class="login-overlay">
+      <form id="login-form" class="login-card">
+        <h1 class="login-title">烁芳塑料材料配方设计与分析系统</h1>
+        <div class="input-group">
+          <label for="username">账户</label>
+          <input type="text" id="username" autocomplete="username" required placeholder="请输入登录账户" />
+        </div>
+        <div class="input-group">
+          <label for="password">密码</label>
+          <input type="password" id="password" autocomplete="current-password" required placeholder="请输入登录密码" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%; height: 42px;">登 录</button>
+      </form>
+    </div>
+
+    <!-- 系统主体容器 -->
+    <div id="app-module" class="app-container" style="display: none;">
+      <!-- 侧边导航栏 -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: var(--color-primary-hover);">
+            <path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z" />
+          </svg>
+          <span>烁芳配方设计系统</span>
+        </div>
+        <nav>
+          <ul class="sidebar-menu">
+            <li class="menu-item active" data-target="panel-dashboard">
+              <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+              <span>控制面板</span>
+            </li>
+            <li class="menu-item" data-target="panel-materials">
+              <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0-2-.9-2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+              <span>原材料数据库</span>
+            </li>
+            <li class="menu-item" data-target="panel-designer">
+              <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              <span>配方协同设计</span>
+            </li>
+            <li class="menu-item" data-target="panel-history">
+              <svg viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.53.85-1.07-3.63-2.16V8h-1.5z"/></svg>
+              <span>历史配方库</span>
+            </li>
+            <li class="menu-item" data-target="panel-versions">
+              <svg viewBox="0 0 24 24"><path d="M9.01 14H2v2h7.01v3L13 15l-3.99-4v3zm5.98-1v-3H22V8h-7.01V5L11 9l3.99 4z"/></svg>
+              <span>配方版本比对</span>
+            </li>
+            <li class="menu-item" data-target="panel-settings">
+              <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+              <span>配置管理</span>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-footer">
+          <span>系统状态: 运行中</span>
+          <span>V1.0</span>
+        </div>
+      </aside>
+
+      <!-- 右侧主界面 -->
+      <main class="main-content">
+        <!-- 头部栏 -->
+        <header class="header">
+          <h2 id="view-title" class="header-title">控制面板</h2>
+          <div class="header-actions">
+            <div class="user-badge">
+              <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: var(--text-secondary);"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              <span id="current-user-display">研发人员: admin</span>
+            </div>
+            <button id="logout-btn" class="btn btn-secondary" style="padding: 0.35rem 0.75rem;">退出</button>
+          </div>
+        </header>
+
+        <!-- 1. 控制面板视图 -->
+        <div id="panel-dashboard" class="view-panel active">
+          <div class="dashboard-grid">
+            <div class="stat-card">
+              <span class="stat-title">已设计配方总数</span>
+              <span id="stat-formulas-count" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-title">收录原料库品种</span>
+              <span id="stat-materials-count" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-title">活跃研发岗位</span>
+              <span class="stat-value">材料配方设计岗</span>
+            </div>
+          </div>
+          
+          <div class="dashboard-row">
+            <!-- 左侧：最新配方列表 -->
+            <div class="card-panel">
+              <div class="card-header">
+                <span>最新配方设计记录</span>
+                <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem;" onclick="app.switchTab('panel-history')">查看全部</button>
+              </div>
+              <div class="data-table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>配方编号</th>
+                      <th>配方名称</th>
+                      <th>设计人员</th>
+                      <th>修改日期</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-recipes-tbody">
+                    <!-- 动态插入最新修改记录 -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <!-- 右侧：行业工艺与执行标准指南 -->
+            <div class="card-panel">
+              <div class="card-header">
+                <span>行业工艺设计参考规范</span>
+              </div>
+              <div class="guide-list">
+                <div class="guide-item">
+                  <div class="guide-title">GB/T 1040-2006 塑料拉伸性能测定</div>
+                  <div class="guide-desc">配方抗冲改性与刚性拉伸平衡设计的检测判定依据。</div>
+                </div>
+                <div class="guide-item">
+                  <div class="guide-title">无机填料最大包容限量规范</div>
+                  <div class="guide-desc">填充改性配方中，微米级重钙在未作接枝改性时，填充量建议低于35%。</div>
+                </div>
+                <div class="guide-item">
+                  <div class="guide-title">热稳定剂限量安全指南</div>
+                  <div class="guide-desc">钙锌复合热稳定剂常规添加量为2.5至5.5份，超出易析出或降低力学性能。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 原材料数据库视图 -->
+        <div id="panel-materials" class="view-panel">
+          <div class="search-bar">
+            <input type="text" id="material-search-input" placeholder="输入原料名称或规格关键词进行检索..." style="flex-grow: 1; background-color: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); padding: 0.5rem 1rem; border-radius: 6px;" />
+            <select id="material-category-filter" style="width: 180px; background-color: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); padding: 0.5rem; border-radius: 6px;">
+              <option value="">全部类别</option>
+              <option value="树脂基体">树脂基体</option>
+              <option value="无机填料">无机填料</option>
+              <option value="稳定剂">稳定剂</option>
+              <option value="增塑剂">增塑剂</option>
+              <option value="润滑剂">润滑剂</option>
+              <option value="抗冲改性剂">抗冲改性剂</option>
+              <option value="颜料着色剂">颜料着色剂</option>
+              <option value="其他助剂">其他助剂</option>
+            </select>
+            <button id="add-material-btn" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: white;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              <span>登记原料</span>
+            </button>
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>原料名称</th>
+                  <th>原料分类</th>
+                  <th>采购单价 (元/kg)</th>
+                  <th>密度 (g/cm³)</th>
+                  <th>技术指标说明</th>
+                  <th>备注</th>
+                  <th style="width: 150px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="materials-list-tbody">
+                <!-- 动态载入列表 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. 配方协同设计工作台视图 -->
+        <div id="panel-designer" class="view-panel">
+          <div class="designer-layout">
+            <!-- 左侧：基础表单与原料挂载区 -->
+            <div class="card-panel">
+              <div class="card-header">
+                <span>配方主数据配置</span>
+              </div>
+              <div class="input-group">
+                <label for="recipe-code">配方编号 *</label>
+                <input type="text" id="recipe-code" placeholder="如: SF-PP-2026-001" />
+              </div>
+              <div class="input-group">
+                <label for="recipe-name">配方名称 *</label>
+                <input type="text" id="recipe-name" placeholder="请输入配方应用名称" />
+              </div>
+              <div class="input-group">
+                <label for="recipe-creator">设计人员 *</label>
+                <input type="text" id="recipe-creator" value="admin" />
+              </div>
+              <div class="input-group">
+                <label for="recipe-desc">适用描述</label>
+                <textarea id="recipe-desc" rows="3" placeholder="请输入工艺用途、熔指、加工温度等工艺描述..."></textarea>
+              </div>
+
+              <div class="card-header" style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                <span>原料挂载选择区</span>
+              </div>
+              <div class="search-bar" style="margin-bottom: 0.5rem;">
+                <input type="text" id="designer-material-search" placeholder="检索挂载原料..." style="width: 100%; font-size: 0.8rem; padding: 0.4rem;" />
+              </div>
+              <div id="designer-material-list" class="material-selector">
+                <!-- 挂载原料选项 -->
+              </div>
+            </div>
+
+            <!-- 右侧：配方成分及实时计算分析 -->
+            <div class="card-panel">
+              <div class="card-header">
+                <span>配方成分结构比例计算</span>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  <label style="font-size: 0.8rem; color: var(--text-secondary);">计算模式:</label>
+                  <select id="recipe-mode-select" style="background-color: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 4px; padding: 0.2rem 0.5rem; font-size: 0.8rem;">
+                    <option value="PHR">百份份数模式 (PHR)</option>
+                    <option value="PERCENT">重量百分比模式 (%)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="data-table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>原料名称</th>
+                      <th>原料类别</th>
+                      <th id="th-ratio-header" style="width: 110px;">配比量 (份)</th>
+                      <th style="width: 80px;">比重 (%)</th>
+                      <th style="width: 100px;">单项成本 (元)</th>
+                      <th>成分批注</th>
+                      <th style="width: 70px;">移除</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recipe-components-tbody">
+                    <!-- 动态插入选择的配方原料成分 -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- 配方汇总统计 -->
+              <div class="recipe-summary-box">
+                <div class="summary-item">
+                  <span class="summary-label">设定批次重量 (kg)</span>
+                  <input type="number" id="recipe-batch-weight" value="100" min="1" style="width: 100%; background-color: var(--bg-app); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px; padding: 0.25rem 0.5rem; font-size: 0.9rem; outline: none;" />
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">单位均价 (元/kg)</span>
+                  <span id="summary-unit-cost" class="summary-val">0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">配方估算密度 (g/cm³)</span>
+                  <span id="summary-est-density" class="summary-val">0.000</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">单批次总成本 (元)</span>
+                  <span id="summary-total-cost" class="summary-val">0.00</span>
+                </div>
+              </div>
+
+              <!-- 智能校验模块 -->
+              <div class="validation-container" id="recipe-validation-box">
+                <!-- 实时校验警报 -->
+              </div>
+
+              <!-- 动态可视化分析图表 -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--border-color); margin-top: 1rem; padding-top: 1rem;">
+                <div class="card-panel" style="padding: 0.75rem; background: transparent; border: 1px solid var(--border-color);">
+                  <span style="font-size: 0.8rem; font-weight: 600; text-align: center; display: block; color: var(--text-secondary);">成分重量占比 (%)</span>
+                  <div id="weight-chart-div" class="chart-container">
+                    <!-- SVG 重量分布图 -->
+                  </div>
+                  <div id="weight-legend-div" class="chart-legend"></div>
+                </div>
+                <div class="card-panel" style="padding: 0.75rem; background: transparent; border: 1px solid var(--border-color);">
+                  <span style="font-size: 0.8rem; font-weight: 600; text-align: center; display: block; color: var(--text-secondary);">物料成本占比 (%)</span>
+                  <div id="cost-chart-div" class="chart-container">
+                    <!-- SVG 成本圆环图 -->
+                  </div>
+                  <div id="cost-legend-div" class="chart-legend"></div>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+                <button id="recipe-reset-btn" class="btn btn-secondary">清空工作台</button>
+                <button id="recipe-save-btn" class="btn btn-primary">保存配方</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 历史配方库视图 -->
+        <div id="panel-history" class="view-panel">
+          <div class="search-bar">
+            <input type="text" id="recipe-search-input" placeholder="输入配方名称或编号进行搜索..." style="flex-grow: 1; background-color: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); padding: 0.5rem 1rem; border-radius: 6px;" />
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>配方编号</th>
+                  <th>配方名称</th>
+                  <th>设计人</th>
+                  <th>创建时间</th>
+                  <th>最后修改时间</th>
+                  <th>适用描述说明</th>
+                  <th style="width: 260px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="recipes-list-tbody">
+                <!-- 动态载入列表 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. 版本比对视图 -->
+        <div id="panel-versions" class="view-panel">
+          <div class="search-bar" style="flex-direction: column; align-items: stretch; gap: 0.75rem;">
+            <div style="display: flex; gap: 1rem; align-items: center;">
+              <label for="compare-recipe-select" style="font-size: 0.9rem; color: var(--text-secondary); white-space: nowrap;">选择对比配方:</label>
+              <select id="compare-recipe-select" style="flex-grow: 1; background-color: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); padding: 0.5rem; border-radius: 6px;">
+                <option value="">-- 请选择要分析的材料配方 --</option>
+              </select>
+            </div>
+            
+            <div id="compare-selectors-row" style="display: flex; gap: 2rem; display: none; margin-top: 0.5rem;">
+              <div style="flex: 1; display: flex; align-items: center; gap: 0.5rem;">
+                <label for="compare-ver-a">基准版本 A:</label>
+                <select id="compare-ver-a" style="flex: 1; background-color: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); padding: 0.4rem; border-radius: 4px;"></select>
+              </div>
+              <div style="flex: 1; display: flex; align-items: center; gap: 0.5rem;">
+                <label for="compare-ver-b">比对版本 B:</label>
+                <select id="compare-ver-b" style="flex: 1; background-color: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); padding: 0.4rem; border-radius: 4px;"></select>
+              </div>
+              <button id="execute-compare-btn" class="btn btn-primary">执行数据比对</button>
+            </div>
+          </div>
+
+          <div id="compare-results-container" class="history-compare-layout" style="display: none; margin-top: 1.5rem;">
+            <!-- 版本 A -->
+            <div class="compare-col">
+              <h3 id="compare-title-a" style="border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem; color: var(--color-primary-hover);">版本 A</h3>
+              <div class="data-table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>原料名称</th>
+                      <th>配比 (份/%)</th>
+                      <th>比重 (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="compare-tbody-a"></tbody>
+                </table>
+              </div>
+              <div style="margin-top: 1rem; padding: 0.75rem; background-color: var(--bg-input); border-radius: 4px; font-size: 0.85rem;" id="compare-summary-a"></div>
+            </div>
+
+            <!-- 版本 B -->
+            <div class="compare-col">
+              <h3 id="compare-title-b" style="border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem; color: var(--color-primary-hover);">版本 B</h3>
+              <div class="data-table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>原料名称</th>
+                      <th>配比 (份/%)</th>
+                      <th>比重 (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="compare-tbody-b"></tbody>
+                </table>
+              </div>
+              <div style="margin-top: 1rem; padding: 0.75rem; background-color: var(--bg-input); border-radius: 4px; font-size: 0.85rem;" id="compare-summary-b"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. 配置管理视图 -->
+        <div id="panel-settings" class="view-panel">
+          <div class="card-panel" style="max-width: 600px; margin-bottom: 1.5rem;">
+            <div class="card-header">
+              <span>系统运行警告阈值配置</span>
+            </div>
+            <div class="input-group">
+              <label for="setting-filler-limit">无机填料超负荷限值 (%)</label>
+              <input type="number" id="setting-filler-limit" value="35" min="5" max="80" />
+            </div>
+            <div class="input-group">
+              <label for="setting-stabilizer-max">热稳定剂建议最大配比 (PHR)</label>
+              <input type="number" id="setting-stabilizer-max" value="8" min="1" max="30" />
+            </div>
+            <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
+              <button id="save-settings-btn" class="btn btn-primary">保存系统阈值</button>
+            </div>
+          </div>
+
+          <div class="card-panel" style="max-width: 600px; border: 1px solid var(--color-danger);">
+            <div class="card-header" style="color: var(--color-danger); border-color: var(--color-danger);">
+              <span>高级维护区</span>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--text-secondary);">
+              可由此执行配方数据库的完整清除和重置，系统将恢复初始种子配方状态。
+            </p>
+            <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
+              <button id="reset-db-btn" class="btn btn-danger">重置数据库为初始状态</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- 原料编辑弹窗 -->
+    <div id="material-modal" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-header">
+          <span id="material-modal-title">原料信息卡登记</span>
+          <button class="btn btn-secondary" style="padding: 0.2rem 0.5rem; border: none; font-size: 1.25rem;" onclick="app.closeMaterialModal()">×</button>
+        </div>
+        <form id="material-form">
+          <input type="hidden" id="modal-material-id" />
+          <div class="modal-body">
+            <div class="input-group">
+              <label for="modal-material-name">原料名称 *</label>
+              <input type="text" id="modal-material-name" required placeholder="如：聚丙烯 PP-T30S" />
+            </div>
+            <div class="input-group">
+              <label for="modal-material-category">原料类别 *</label>
+              <select id="modal-material-category" required>
+                <option value="树脂基体">树脂基体</option>
+                <option value="无机填料">无机填料</option>
+                <option value="稳定剂">稳定剂</option>
+                <option value="增塑剂">增塑剂</option>
+                <option value="润滑剂">润滑剂</option>
+                <option value="抗冲改性剂">抗冲改性剂</option>
+                <option value="颜料着色剂">颜料着色剂</option>
+                <option value="其他助剂">其他助剂</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="modal-material-price">采购价格 (元/kg) *</label>
+              <input type="number" id="modal-material-price" step="0.01" min="0" required placeholder="0.00" />
+            </div>
+            <div class="input-group">
+              <label for="modal-material-density">材料密度 (g/cm³) *</label>
+              <input type="number" id="modal-material-density" step="0.001" min="0.01" required placeholder="0.900" />
+            </div>
+            <div class="input-group">
+              <label for="modal-material-spec">技术规格/熔指说明</label>
+              <input type="text" id="modal-material-spec" placeholder="如：MFR 3.0 g/10min 或 1250目 偶联表面处理" />
+            </div>
+            <div class="input-group">
+              <label for="modal-material-remark">备注</label>
+              <input type="text" id="modal-material-remark" placeholder="工艺配比注意事项等说明" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="app.closeMaterialModal()">取消</button>
+            <button type="submit" class="btn btn-primary">保存登记</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 配方存为新版本弹窗 -->
+    <div id="recipe-save-modal" class="modal-overlay">
+      <div class="modal-card" style="max-width: 480px;">
+        <div class="modal-header">
+          <span>保存配方修改</span>
+          <button class="btn btn-secondary" style="padding: 0.2rem 0.5rem; border: none; font-size: 1.25rem;" onclick="app.closeRecipeSaveModal()">×</button>
+        </div>
+        <form id="recipe-save-form">
+          <div class="modal-body">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+              请说明本次配方修改的内容。系统将自动生成新版本归档以便追溯。
+            </p>
+            <div class="input-group">
+              <label for="save-version-number">版本代号 *</label>
+              <input type="text" id="save-version-number" value="V1.0" required />
+            </div>
+            <div class="input-group">
+              <label for="save-version-desc">修改批注说明 *</label>
+              <textarea id="save-version-desc" rows="3" required placeholder="如：微调稳定剂比重；替换为超细滑石粉..."></textarea>
+            </div>
+            <div class="input-group">
+              <label for="save-version-modifier">操作人员 *</label>
+              <input type="text" id="save-version-modifier" value="admin" required />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="app.closeRecipeSaveModal()">取消</button>
+            <button type="submit" class="btn btn-primary">保存版本</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 历史配方详情弹窗 (包括打印预览区) -->
+    <div id="recipe-detail-modal" class="modal-overlay">
+      <div class="modal-card" style="max-width: 800px;">
+        <div class="modal-header">
+          <span>材料配方详细工艺卡单</span>
+          <button class="btn btn-secondary" style="padding: 0.2rem 0.5rem; border: none; font-size: 1.25rem;" onclick="app.closeRecipeDetailModal()">×</button>
+        </div>
+        <div class="modal-body print-active" id="print-area">
+          <div style="border-bottom: 2px solid var(--color-primary); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+            <h2 id="detail-recipe-name" style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.25rem;">配方名称</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem 2rem; font-size: 0.85rem; color: var(--text-secondary);">
+              <div>配方编号: <span id="detail-recipe-code" style="color: var(--text-main); font-weight: 600;">-</span></div>
+              <div>设计人: <span id="detail-recipe-creator" style="color: var(--text-main); font-weight: 600;">-</span></div>
+              <div>创建时间: <span id="detail-recipe-created" style="color: var(--text-main); font-weight: 600;">-</span></div>
+              <div>最后修改: <span id="detail-recipe-updated" style="color: var(--text-main); font-weight: 600;">-</span></div>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 1.5rem;">
+            <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-secondary);">工艺描述与适用说明</h4>
+            <p id="detail-recipe-desc" style="font-size: 0.875rem; background: var(--bg-input); padding: 0.75rem; border-radius: 4px; white-space: pre-wrap; line-height: 1.6;">-</p>
+          </div>
+
+          <div>
+            <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-secondary);">配方原料及百分占比结构</h4>
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>原料名称</th>
+                    <th>原料类别</th>
+                    <th>配比量 (份/%)</th>
+                    <th>重量比 (%)</th>
+                    <th>密度 (g/cm³)</th>
+                    <th>单项成本 (元/kg)</th>
+                    <th>组分说明</th>
+                  </tr>
+                </thead>
+                <tbody id="detail-components-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; background-color: var(--bg-input); padding: 1rem; border-radius: 6px;">
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">配料均价 (元/kg)</div>
+              <div id="detail-unit-cost" style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary-hover);">0.00</div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">配方密度 (g/cm³)</div>
+              <div id="detail-est-density" style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary-hover);">0.000</div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">批次总重量</div>
+              <div style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary-hover);">100 kg</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="app.closeRecipeDetailModal()">关闭</button>
+          <button class="btn btn-secondary" id="detail-export-csv-btn">导出配方</button>
+          <button class="btn btn-primary" onclick="window.print()">
+            <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: white;"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+            <span>打印卡单</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
